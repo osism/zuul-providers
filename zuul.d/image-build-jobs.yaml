@@ -27,9 +27,8 @@
     files:
       - 'dib-elements/.*'
       - 'playbooks/osism-build-diskimage-base/.*'
-      - 'roles/make-source-repositories-cache/.*'
     vars:
-      build_diskimage_formats: "{{ zuul.image_formats | default(['qcow2', 'raw', 'vhd']) }}"
+      build_diskimage_formats: "{{ zuul.image_formats | default(['qcow2']) }}"
       # /opt/dib_tmp is an ephemeral disk if present
       build_diskimage_image_root: "/opt/dib_tmp/dib-images"
       build_diskimage_elements: &base_elements
@@ -40,7 +39,7 @@
         - zuul-worker
       build_diskimage_environment:
         TMPDIR: /opt/dib_tmp
-        ## ELEMENTS_PATH: "{{ ansible_user_dir }}/{{ zuul.projects['opendev.org/opendev/zuul-providers'].src_dir }}/dib-elements"
+        ELEMENTS_PATH: "{{ ansible_user_dir }}/{{ zuul.projects['github.com/osism/zuul-providers'].src_dir }}/dib-elements"
         # TODO: Do we want streaming logs?
         DIB_QUIET: '0'
         DIB_NO_TMPFS: '1'
