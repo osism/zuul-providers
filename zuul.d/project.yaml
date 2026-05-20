@@ -36,21 +36,21 @@
                 pass-to-parent: true
     periodic-midnight:
       jobs:
-        - osism-build-diskimage-centos-9-stream:
-            secrets:
-              - name: image_upload_secret
-                secret: image-upload-secret
-                pass-to-parent: true
-        - osism-build-diskimage-debian-bookworm:
-            secrets:
-              - name: image_upload_secret
-                secret: image-upload-secret
-                pass-to-parent: true
-        - osism-build-diskimage-debian-trixie:
-            secrets:
-              - name: image_upload_secret
-                secret: image-upload-secret
-                pass-to-parent: true
+        # - osism-build-diskimage-centos-9-stream:
+        #     secrets:
+        #       - name: image_upload_secret
+        #         secret: image-upload-secret
+        #         pass-to-parent: true
+        # - osism-build-diskimage-debian-bookworm:
+        #     secrets:
+        #       - name: image_upload_secret
+        #         secret: image-upload-secret
+        #         pass-to-parent: true
+        # - osism-build-diskimage-debian-trixie:
+        #     secrets:
+        #       - name: image_upload_secret
+        #         secret: image-upload-secret
+        #         pass-to-parent: true
         - osism-build-diskimage-ubuntu-jammy:
             secrets:
               - name: image_upload_secret
