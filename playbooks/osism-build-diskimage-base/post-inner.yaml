@@ -1,8 +1,11 @@
 - name: Upload image
   include_role:
-    name: upload-image-swift
+    name: upload-image-s3
   vars:
-    upload_image_swift_cloud_config: '{{ image_upload_secret.cloud }}'
-    upload_image_swift_container: '{{ image_upload_secret.container }}'
-    upload_image_swift_format: '{{ upload_image_format }}'
-    upload_image_swift_delete_after: 259200
+    upload_image_s3_endpoint: '{{ image_upload_secret.upload_image_s3_endpoint }}'
+    upload_image_s3_bucket: '{{ image_upload_secret.upload_image_s3_bucket }}'
+    upload_image_s3_aws_access_key: '{{ image_upload_secret.upload_image_s3_aws_access_key }}'
+    upload_image_s3_aws_secret_key: '{{ image_upload_secret.upload_image_s3_aws_secret_key }}'
+    upload_image_s3_delete_after: 864000
+    upload_image_s3_format: qcow2
+    upload_image_s3_compress_image: false
