@@ -28,7 +28,7 @@
       - 'dib-elements/.*'
       - 'playbooks/osism-build-diskimage-base/.*'
     vars:
-      build_diskimage_formats: "{{ zuul.image_formats | default(['qcow2']) }}"
+      build_diskimage_formats: "{{ zuul.image_formats | default(['raw']) }}"
       # /opt/dib_tmp is an ephemeral disk if present
       build_diskimage_image_root: "/opt/dib_tmp/dib-images"
       build_diskimage_elements: &base_elements
