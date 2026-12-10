@@ -193,6 +193,7 @@
         #
         # [1] https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1973839
         DIB_BOOTLOADER_DEFAULT_CMDLINE: 'nofb nomodeset gfxpayload=text spec_store_bypass_disable=prctl'
+        DIB_DISTRIBUTION_MIRROR: http://de.archive.ubuntu.com/ubuntu
 
 - job:
     name: osism-promote-diskimage-ubuntu-jammy
@@ -213,6 +214,7 @@
       build_diskimage_environment:
         DIB_RELEASE: 'noble'
         DIB_DEBIAN_COMPONENTS: 'main,universe'
+        DIB_DISTRIBUTION_MIRROR: http://de.archive.ubuntu.com/ubuntu
 
 - job:
     name: osism-promote-diskimage-ubuntu-noble
