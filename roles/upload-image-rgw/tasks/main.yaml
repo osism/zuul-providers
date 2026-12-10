@@ -42,8 +42,8 @@
         zj_upload_image_s3_extension: '.zst'
 
 - name: Upload image to S3
-  no_log: true
-  upload_image_s3:
+  # no_log: true
+  upload_image_rgw:
     endpoint: "{{ upload_image_s3_endpoint | default(omit) }}"
     bucket: "{{ upload_image_s3_bucket }}"
     aws_access_key: "{{ upload_image_s3_aws_access_key }}"
