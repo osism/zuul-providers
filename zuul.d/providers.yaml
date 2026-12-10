@@ -16,7 +16,7 @@
       - name: ubuntu-cloud
         type: cloud
         username: zuul
-        image-id: a49eba99-0bfe-41f8-9792-520cb695d5a1
+        image-id: 8eb6e7fb-1e3b-432e-a354-0c47a9746e9a
       - centos-9-stream
       - debian-bookworm
       - debian-trixie
