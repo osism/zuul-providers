@@ -24,11 +24,8 @@ import sys
 import traceback
 import zlib
 
+from botocore.config import Config
 import boto3
-try:
-    from botocore.config import Config
-except:
-    pass
 
 from ansible.module_utils.basic import AnsibleModule
 
@@ -58,14 +55,10 @@ def prune(bucket, delete_after):
 def run(endpoint, bucket_name, aws_access_key, aws_secret_key,
         filename, name, delete_after=None, export_s3_url=False):
     endpoint = endpoint or 'https://s3.amazonaws.com/'
-    config = None
-    try:
-        config = Config(
-            request_checksum_calculation = 'WHEN_REQUIRED',
-            response_checksum_validation = 'WHEN_REQUIRED',
-        )
-    except:
-        pass
+    config = Config(
+        request_checksum_calculation = 'WHEN_REQUIRED',
+        response_checksum_validation = 'WHEN_REQUIRED',
+    )
     s3 = boto3.resource('s3',
                         config=config,
                         endpoint_url=endpoint,
