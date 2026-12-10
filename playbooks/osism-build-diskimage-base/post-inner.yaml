@@ -1,6 +1,6 @@
 - name: Upload image
   include_role:
-    name: upload-image-rgw
+    name: upload-image-s3
   vars:
     upload_image_s3_endpoint: '{{ image_upload_secret.upload_image_s3_endpoint }}'
     upload_image_s3_bucket: '{{ image_upload_secret.upload_image_s3_bucket }}'
