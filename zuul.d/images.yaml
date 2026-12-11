@@ -21,3 +21,7 @@
 - image:
     name: ubuntu-noble
     type: zuul
+
+- image:
+    name: ubuntu-noble-uefi
+    type: cloud
