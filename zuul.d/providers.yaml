@@ -69,13 +69,13 @@
     name: regiocloud-static
     connection: regiocloud-a-ci-static
     flavors:
-      - name: SCS-2V-4-10
+      - name: fake-flavor
 
 - provider:
     name: regiocloud-a-static
     section: regiocloud-static
     images:
-      - name: ubuntu-noble
+      - name: fake-image
     labels:
       - name: testbed-orchestrator
     nodes:

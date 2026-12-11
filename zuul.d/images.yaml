@@ -11,6 +11,10 @@
     type: zuul
 
 - image:
+    name: fake-image
+    type: cloud
+
+- image:
     name: ubuntu-jammy
     type: zuul
 

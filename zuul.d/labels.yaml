@@ -66,5 +66,5 @@
 
 - label:
     name: testbed-orchestrator
-    image: ubuntu-noble
-    flavor: SCS-2V-4-10
+    image: fake-image
+    flavor: fake-flavor
