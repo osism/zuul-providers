@@ -19,7 +19,7 @@
     nodeset:
       nodes:
         - name: ubuntu-noble
-          label: ubuntu-cloud
+          label: ubuntu-noble
     pre-run:
       - playbooks/osism-build-diskimage-base/pre.yaml
     post-run:
