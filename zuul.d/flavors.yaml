@@ -1,3 +1,7 @@
+# Needed for static driver
+- flavor:
+    name: fake-flavor
+
 - flavor:
     name: SCS-2V-4-10
 
