@@ -6,8 +6,8 @@
       boot-timeout: 120
       key-name: osism-ci
       networks:
-        - net-to-public-osism-zuul-nodepool-1                                                                                                       
-      security-groups:                                                                                                                              
+        - net-to-public-osism-zuul-nodepool-1
+      security-groups:
         - zuul-worker-node
     image-defaults:
       import-timeout: 1800  # 30 minutes
@@ -59,3 +59,50 @@
 - provider:
     name: regiocloud-a
     section: regiocloud
+
+- section:
+    name: regiocloud-static
+    connection: regiocloud-a-ci-static
+
+- provider:
+    name: regiocloud-a-static
+    section: regiocloud-static
+    flavors:
+      - name: SCS-2V-4-10
+    images:
+      - name: ubuntu-noble
+    labels:
+      - name: testbed-orchestrator
+    nodes:
+      - name: 81.163.193.140
+        label: testbed-orchestrator
+        username: zuul-testbed01
+        host-key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILxLVCAcH99lPquKCT3PwHsvi+569sV28I73LxchEjeg
+      - name: 81.163.193.140
+        label: testbed-orchestrator
+        username: zuul-testbed02
+        host-key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILxLVCAcH99lPquKCT3PwHsvi+569sV28I73LxchEjeg
+      - name: 81.163.193.140
+        label: testbed-orchestrator
+        username: zuul-testbed03
+        host-key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILxLVCAcH99lPquKCT3PwHsvi+569sV28I73LxchEjeg
+      - name: 81.163.193.140
+        label: testbed-orchestrator
+        username: zuul-testbed04
+        host-key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILxLVCAcH99lPquKCT3PwHsvi+569sV28I73LxchEjeg
+      - name: 81.163.193.140
+        label: testbed-orchestrator
+        username: zuul-testbed05
+        host-key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILxLVCAcH99lPquKCT3PwHsvi+569sV28I73LxchEjeg
+      - name: 81.163.193.140
+        label: testbed-orchestrator
+        username: zuul-testbed06
+        host-key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILxLVCAcH99lPquKCT3PwHsvi+569sV28I73LxchEjeg
+      - name: 81.163.193.140
+        label: testbed-orchestrator-pco
+        username: zuul-testbed-pco01
+        host-key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILxLVCAcH99lPquKCT3PwHsvi+569sV28I73LxchEjeg
+      - name: 81.163.193.140
+        label: testbed-orchestrator-wavecon
+        username: zuul-testbed-wavecon01
+        host-key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILxLVCAcH99lPquKCT3PwHsvi+569sV28I73LxchEjeg
