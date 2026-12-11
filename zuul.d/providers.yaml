@@ -37,6 +37,10 @@
         type: cloud
         username: zuul
         image-id: ebd620a7-1332-4f0b-b038-72c12f2f89d5
+      - name: ubuntu-noble-uefi
+        type: cloud
+        username: zuul
+        image-id: fd2eaa14-5430-4eb3-8127-741b94a89d1e
     labels:
       - centos-9-stream
       - debian-bookworm
@@ -48,6 +52,7 @@
       - ubuntu-jammy-large
       - ubuntu-noble
       - ubuntu-noble-large
+      - ubuntu-noble-uefi
     flavors:
       - name: SCS-2V-4-10
         description: 2vcpu, 4GB ram, 10GB disk
