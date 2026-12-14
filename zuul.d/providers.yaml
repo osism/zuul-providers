@@ -53,7 +53,8 @@
       - ubuntu-noble
       - ubuntu-noble-medium
       - ubuntu-noble-large
-      - ubuntu-noble-uefi
+      - name: ubuntu-noble-uefi
+        boot-timeout: 300
     flavors:
       - name: SCS-2V-4-10
         description: 2vcpu, 4GB ram, 10GB disk
