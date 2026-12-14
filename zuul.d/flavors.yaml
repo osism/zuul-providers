@@ -6,4 +6,7 @@
     name: SCS-2V-4-10
 
 - flavor:
+    name: SCS-4V-8-50
+
+- flavor:
     name: SCS-8V-32-100

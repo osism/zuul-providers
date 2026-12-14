@@ -51,12 +51,16 @@
       - ubuntu-jammy
       - ubuntu-jammy-large
       - ubuntu-noble
+      - ubuntu-noble-medium
       - ubuntu-noble-large
       - ubuntu-noble-uefi
     flavors:
       - name: SCS-2V-4-10
         description: 2vcpu, 4GB ram, 10GB disk
         flavor-name: SCS-2V-4-10
+      - name: SCS-4V-8-50
+        description: 4vcpu, 8GB ram, 50GB disk
+        flavor-name: SCS-4V-8-50
       - name: SCS-8V-32-100
         description: 8vcpu, 32GB ram, 100GB disk
         flavor-name: SCS-8V-32-100
@@ -64,6 +68,8 @@
 - provider:
     name: regiocloud-a
     section: regiocloud
+    resource-limits:
+      instances: 30
 
 - section:
     name: regiocloud-static
