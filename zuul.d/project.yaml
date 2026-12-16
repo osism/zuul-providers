@@ -7,6 +7,7 @@
         - osism-build-diskimage-debian-trixie
         - osism-build-diskimage-ubuntu-jammy
         - osism-build-diskimage-ubuntu-noble
+        - osism-build-diskimage-ubuntu-resolute
     image-build:
       jobs:
         - osism-build-diskimage-centos-9-stream:
@@ -30,6 +31,11 @@
                 secret: image-upload-secret
                 pass-to-parent: true
         - osism-build-diskimage-ubuntu-noble:
+            secrets:
+              - name: image_upload_secret
+                secret: image-upload-secret
+                pass-to-parent: true
+        - osism-build-diskimage-ubuntu-resolute:
             secrets:
               - name: image_upload_secret
                 secret: image-upload-secret
@@ -61,6 +67,11 @@
               - name: image_upload_secret
                 secret: image-upload-secret
                 pass-to-parent: true
+        - osism-build-diskimage-ubuntu-resolute:
+            secrets:
+              - name: image_upload_secret
+                secret: image-upload-secret
+                pass-to-parent: true
     promote-image-build:
       jobs:
         - osism-dispatch-promote-diskimage
@@ -69,3 +80,4 @@
         - osism-promote-diskimage-debian-trixie
         - osism-promote-diskimage-ubuntu-jammy
         - osism-promote-diskimage-ubuntu-noble
+        - osism-promote-diskimage-ubuntu-resolute
