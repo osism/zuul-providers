@@ -220,3 +220,24 @@
     name: osism-promote-diskimage-ubuntu-noble
     parent: osism-promote-diskimage-base
     image-build-name: ubuntu-noble
+
+- job:
+    name: osism-build-diskimage-ubuntu-resolute
+    description: |
+      Build the OpenDev Ubuntu Resolute VM image
+    parent: osism-build-diskimage-base-debuntu
+    image-build-name: ubuntu-resolute
+    vars:
+      build_diskimage_image_name: ubuntu-resolute
+      build_diskimage_elements:
+        - *base_elements
+        - ubuntu-minimal
+      build_diskimage_environment:
+        DIB_RELEASE: 'resolute'
+        DIB_DEBIAN_COMPONENTS: 'main,universe'
+        DIB_DISTRIBUTION_MIRROR: http://de.archive.ubuntu.com/ubuntu
+
+- job:
+    name: osism-promote-diskimage-ubuntu-resolute
+    parent: osism-promote-diskimage-base
+    image-build-name: ubuntu-resolute

@@ -29,3 +29,7 @@
 - image:
     name: ubuntu-noble-uefi
     type: cloud
+
+- image:
+    name: ubuntu-resolute
+    type: zuul
