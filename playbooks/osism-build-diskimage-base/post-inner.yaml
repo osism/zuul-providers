@@ -2,6 +2,7 @@
   include_role:
     name: upload-image-rgw
   vars:
+    upload_image_s3_custom_url: '{{ image_upload_secret.upload_image_s3_custom_url }}'
     upload_image_s3_endpoint: '{{ image_upload_secret.upload_image_s3_endpoint }}'
     upload_image_s3_bucket: '{{ image_upload_secret.upload_image_s3_bucket }}'
     upload_image_s3_aws_access_key: '{{ image_upload_secret.upload_image_s3_aws_access_key }}'

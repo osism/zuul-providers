@@ -38,7 +38,8 @@ def prune(bucket, delete_after):
 
 
 def run(endpoint, bucket_name, aws_access_key, aws_secret_key,
-        filename, name, delete_after=None, export_s3_url=False):
+        filename, name, delete_after=None, export_s3_url=False,
+        custom_url=None):
     endpoint = endpoint or 'https://s3.amazonaws.com/'
     s3 = boto3.resource('s3',
                         endpoint_url=endpoint,
@@ -52,6 +53,8 @@ def run(endpoint, bucket_name, aws_access_key, aws_secret_key,
 
     if export_s3_url:
         url = os.path.join("s3://", bucket_name, name)
+    elif custom_url:
+        url = os.path.join(custom_url, bucket_name, name)
     else:
         url = os.path.join(endpoint, bucket_name, name)
     return url
@@ -68,6 +71,7 @@ def ansible_main():
             export_s3_url=dict(type='bool', default=False),
             aws_access_key=dict(type='str'),
             aws_secret_key=dict(type='str', no_log=True),
+            custom_url=dict(type='str'),
         )
     )
 
@@ -83,6 +87,7 @@ def ansible_main():
             p.get('name'),
             delete_after=p.get('delete_after'),
             export_s3_url=p.get('export_s3_url'),
+            custom_url=p.get('custom_url',''),
         )
     except Exception:
         s = "Error uploading to S3"
@@ -118,6 +123,8 @@ def cli_main():
     parser.add_argument('--export-s3-url',
                         help='Export the image location as s3:// URL',
                         action='store_true')
+    parser.add_argument('--custom-url',
+                        help='Export a custom image location with this path',
 
     args = parser.parse_args()
 
@@ -134,6 +141,7 @@ def cli_main():
         args.name,
         delete_after=args.delete_after,
         export_s3_url=args.export_s3_url,
+        custom_url=args.custom_url,
     )
     print(url)
 
