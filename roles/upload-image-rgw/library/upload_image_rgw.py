@@ -124,7 +124,7 @@ def cli_main():
                         help='Export the image location as s3:// URL',
                         action='store_true')
     parser.add_argument('--custom-url',
-                        help='Export a custom image location with this path',
+                        help='Export a custom image location with this path')
 
     args = parser.parse_args()
 
