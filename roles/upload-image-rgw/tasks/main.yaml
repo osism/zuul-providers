@@ -52,6 +52,7 @@
     name: '{{ upload_image_s3_name }}{{ zj_upload_image_s3_extension }}'
     delete_after: '{{ upload_image_s3_delete_after }}'
     export_s3_url: '{{ upload_image_s3_export_s3_url }}'
+    custom_url: '{{ upload_image_s3_custom_url }}'
   register: upload_results
 
 - name: Delete uncompressed image
