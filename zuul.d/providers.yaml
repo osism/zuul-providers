@@ -18,21 +18,13 @@
         username: zuul
         image-id: 8eb6e7fb-1e3b-432e-a354-0c47a9746e9a
       - name: centos-9-stream
-        type: cloud
         username: zuul
-        image-id: cb38050b-047d-4555-8fc4-1e0f838d5bc0
       - name: debian-bookworm
-        type: cloud
         username: zuul
-        image-id: bc85f795-87a6-4537-b21f-254528e8a8d2
       - name: debian-trixie
-        type: cloud
         username: zuul
-        image-id: b26965fc-0aec-48bc-8f58-a4574cebaaa6
       - name: ubuntu-jammy
-        type: cloud
         username: zuul
-        image-id: 85faf476-91ac-4d07-a2ec-35d8ed84e354
       - name: ubuntu-noble
         type: cloud
         username: zuul
@@ -41,6 +33,8 @@
         type: cloud
         username: zuul
         image-id: fd2eaa14-5430-4eb3-8127-741b94a89d1e
+      - name: ubuntu-resolute
+        username: zuul
     labels:
       - centos-9-stream
       - debian-bookworm
@@ -55,6 +49,7 @@
       - ubuntu-noble-large
       - name: ubuntu-noble-uefi
         boot-timeout: 300
+      - ubuntu-resolute
     flavors:
       - name: SCS-2V-4-10
         description: 2vcpu, 4GB ram, 10GB disk
