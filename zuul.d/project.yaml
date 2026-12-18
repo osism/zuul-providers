@@ -40,7 +40,7 @@
               - name: image_upload_secret
                 secret: image-upload-secret
                 pass-to-parent: true
-    periodic-midnight:
+    periodic-image-build:
       jobs:
         - osism-build-diskimage-centos-9-stream:
             secrets:
