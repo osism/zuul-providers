@@ -53,34 +53,6 @@
         ZUUL_USER_SSH_PUBLIC_KEY: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDyCU/YncItaW8asyKb/vJr0T+VIfFWvKfyqeenmZcMzY9lJ7SbYz0I+81pfAxgBIDpiPBs6M6p2r4cumkzuazjMPK0o8k32uZgnIdE8l51+Fdhf1U0ejhiLhhMlP129im20wp9uf0U5KrzZ07aRT6UDV2hT85qizPMPcwyIy6zCFtG8ac+OIyHjICHz/j3toK99UGcpmz9bxzM3cZ9+Xo9HtizzAXzAbO+MPRGe7342GUcBQPl51ZPw0wu3+OSDgXRNAvQZn4KP5GCJhaTgykVsuEtEwnPD4R4+PbVOsihIIlVhSk5dA98+Ghda3ibFuD+BHvBu6uLtEy6oGWgHxRUdoRkGFg2ItAdjTe4FfTobuaAeGPyHLCmbyUMCKTLF0zvZhgayuzjy0oHw6N/OMXMFkPD6g3zt+9TwTqoOjsXex2usTrNnfmO6ml0yeyfWoR7Air1dHrXmrz3MDniSu0/vaxKSirzzev4UeKkJyobJ87uL1ebQ42mBFhv98dD1Bqzx8Bm4OTSADSrwtGaSw9KXvQ+R+r7oC4JuXJP/LKGQAh7wfNnkUabgSgSJaC6aVADo0qTFnVnd1SqA/0oOaV0RyUK6mAZv9+FIVlPTVtNijdsJf5NWuuKhLrH51DJqBZpGblTvNcFsi5AxDLyZZgIrzfSgYs8xVDUW6HRvYW7mw== zuul-nodepool-worker-key"
 
 - job:
-    name: osism-dispatch-promote-diskimage
-    description: |
-      Decide which diskimage promotion jobs should run
-    run: playbooks/osism-promote-diskimage/dispatch.yaml
-    nodeset:
-      nodes: []
-    vars:
-      # TODO: changeme promote_artifact_api: "https://zuul.opendev.org/api/tenant/{{ zuul.tenant }}"
-      promote_artifact_pipeline: gate
-      build_artifact_job: "{{ child_job | regex_replace('^osism-promote', 'osism-build') }}"
-
-- job:
-    name: osism-promote-diskimage-base
-    description: |
-      Promote diskimage gate builds to production
-    abstract: true
-    run: playbooks/osism-promote-diskimage/run.yaml
-    nodeset:
-      nodes: []
-    vars:
-      # TODO: changeme promote_artifact_api: "https://zuul.opendev.org/api/tenant/{{ zuul.tenant }}"
-      promote_artifact_pipeline: gate
-      promote_artifact_type: zuul_image
-      promote_artifact_job: "{{ zuul.job | regex_replace('^osism-promote', 'osism-build') }}"
-    dependencies:
-      - osism-dispatch-promote-diskimage
-
-- job:
     name: osism-build-diskimage-base-debuntu
     description: |
       An abstract base job for building Debian or Ubuntu based VM images
@@ -118,11 +90,6 @@
         DIB_RELEASE: '9-stream'
 
 - job:
-    name: osism-promote-diskimage-centos-9-stream
-    parent: osism-promote-diskimage-base
-    image-build-name: centos-9-stream
-
-- job:
     name: osism-build-diskimage-debian-bookworm
     description: |
       Build the OpenDev Debian Bookworm VM image
@@ -137,11 +104,6 @@
         DIB_RELEASE: 'bookworm'
 
 - job:
-    name: osism-promote-diskimage-debian-bookworm
-    parent: osism-promote-diskimage-base
-    image-build-name: debian-bookworm
-
-- job:
     name: osism-build-diskimage-debian-trixie
     description: |
       Build the OpenDev Debian Trixie VM image
@@ -154,11 +116,6 @@
         - debian-minimal
       build_diskimage_environment:
         DIB_RELEASE: 'trixie'
-
-- job:
-    name: osism-promote-diskimage-debian-trixie
-    parent: osism-promote-diskimage-base
-    image-build-name: debian-trixie
 
 - job:
     name: osism-build-diskimage-ubuntu-jammy
@@ -196,11 +153,6 @@
         DIB_DISTRIBUTION_MIRROR: http://de.archive.ubuntu.com/ubuntu
 
 - job:
-    name: osism-promote-diskimage-ubuntu-jammy
-    parent: osism-promote-diskimage-base
-    image-build-name: ubuntu-jammy
-
-- job:
     name: osism-build-diskimage-ubuntu-noble
     description: |
       Build the OpenDev Ubuntu Noble VM image
@@ -217,11 +169,6 @@
         DIB_DISTRIBUTION_MIRROR: http://de.archive.ubuntu.com/ubuntu
 
 - job:
-    name: osism-promote-diskimage-ubuntu-noble
-    parent: osism-promote-diskimage-base
-    image-build-name: ubuntu-noble
-
-- job:
     name: osism-build-diskimage-ubuntu-resolute
     description: |
       Build the OpenDev Ubuntu Resolute VM image
@@ -236,8 +183,3 @@
         DIB_RELEASE: 'resolute'
         DIB_DEBIAN_COMPONENTS: 'main,universe'
         DIB_DISTRIBUTION_MIRROR: http://de.archive.ubuntu.com/ubuntu
-
-- job:
-    name: osism-promote-diskimage-ubuntu-resolute
-    parent: osism-promote-diskimage-base
-    image-build-name: ubuntu-resolute
