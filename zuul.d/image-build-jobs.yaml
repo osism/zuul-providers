@@ -12,14 +12,10 @@
     timeout: 10800
     post-timeout: 10800
     abstract: true
-    # Temporarily fix the image build jobs to run on the nodepool
-    # label without using nodesets so that we can change the nodeset
-    # definitions without triggering image rebuilds during the
-    # transition.
     nodeset:
       nodes:
-        - name: ubuntu-noble
-          label: ubuntu-noble-medium
+        - name: debian-trixie
+          label: debian-trixie-large
     pre-run:
       - playbooks/osism-build-diskimage-base/pre.yaml
     post-run:
@@ -40,7 +36,6 @@
       build_diskimage_environment:
         TMPDIR: /opt/dib_tmp
         ELEMENTS_PATH: "{{ ansible_user_dir }}/{{ zuul.projects['github.com/osism/zuul-providers'].src_dir }}/dib-elements"
-        # TODO: Do we want streaming logs?
         DIB_QUIET: '0'
         DIB_NO_TMPFS: '1'
         DIB_CHECKSUM: '1'
